@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+
+  <!-- (NOVO) Referências às vocabularies para usar Cap.* / Core.* -->
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Core.xml">
+    <edmx:Include Namespace="Org.OData.Core.V1" Alias="Core"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Capabilities.xml">
+    <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Cap"/>
+  </edmx:Reference>
+
+  <edmx:DataServices>
+    <Schema Namespace="ZORDER_SERVICE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+
+      <EntityType Name="OrdersType">
+        <Key><PropertyRef Name="OrderID"/></Key>
+        <!-- ID gerado pelo servidor: não será exigido no Create -->
+        <Property Name="OrderID" Type="Edm.String" Nullable="false">
+          <!-- você já usava o termo qualificado; mantive assim -->
+          <Annotation Term="Org.OData.Core.V1.Computed" Bool="true"/>
+        </Property>
+        <Property Name="CustomerID"  Type="Edm.String"/>
+        <Property Name="Description" Type="Edm.String"/>
+        <Property Name="Priority"    Type="Edm.String"/>
+        <Property Name="Status"      Type="Edm.String"/>
+        <Property Name="CreatedAt"   Type="Edm.DateTimeOffset"/>
+        <Property Name="UpdatedAt"   Type="Edm.DateTimeOffset"/>
+        <Property Name="CapExtra"    Type="Edm.String"/>
+      </EntityType>
+
+      <!-- Ações (unbound) - mantidas -->
+      <Action Name="StartOrder" IsBound="false">
+        <Parameter Name="OrderID" Type="Edm.String"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Action Name="CompleteOrder" IsBound="false">
+        <Parameter Name="OrderID" Type="Edm.String"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+
+      <EntityContainer Name="Container">
+        <EntitySet Name="Orders" EntityType="ZORDER_SERVICE.OrdersType"/>
+        <ActionImport Name="StartOrder"    Action="ZORDER_SERVICE.StartOrder"/>
+        <ActionImport Name="CompleteOrder" Action="ZORDER_SERVICE.CompleteOrder"/>
+      </EntityContainer>
+
+        <!-- Capabilities aplicadas AO ENTITYSET (é isso que o FE lê) -->
+        <Annotations Target="ZORDER_SERVICE.Container/Orders"
+                    xmlns="http://docs.oasis-open.org/odata/ns/edm"
+                    xmlns:Cap="Org.OData.Capabilities.V1">
+        <Annotation Term="Cap.InsertRestrictions">
+            <Record>
+            <PropertyValue Property="Insertable" Bool="true"/>
+            </Record>
+        </Annotation>
+        </Annotations>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

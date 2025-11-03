@@ -1,0 +1,32 @@
+[
+  {
+    "OrderID": "8c8f5b12-1111-4a1a-9a11-01e111111111",
+    "CustomerID": "C-1000",
+    "Description": "Instalar fibra - ACME",
+    "Priority": "High",
+    "Status": "Open",
+    "CreatedAt": "2025-10-01T10:00:00Z",
+    "UpdatedAt": "2025-10-02T12:00:00Z",
+    "CapExtra": "info CAP (mock)"
+  },
+  {
+    "OrderID": "8c8f5b12-2222-4a1a-9a11-01e222222222",
+    "CustomerID": "C-2000",
+    "Description": "Trocar modem",
+    "Priority": "Medium",
+    "Status": "In Progress",
+    "CreatedAt": "2025-09-30T09:00:00Z",
+    "UpdatedAt": "2025-10-01T10:00:00Z",
+    "CapExtra": "info CAP (mock)"
+  },
+  {
+    "OrderID": "8c8f5b12-3333-4a1a-9a11-01e333333333",
+    "CustomerID": "C-3000",
+    "Description": "Manutenção preventiva",
+    "Priority": "Low",
+    "Status": "Completed",
+    "CreatedAt": "2025-09-15T08:00:00Z",
+    "UpdatedAt": "2025-09-16T08:30:00Z",
+    "CapExtra": "info CAP (mock)"
+  }
+]
